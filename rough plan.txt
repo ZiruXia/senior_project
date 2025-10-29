@@ -1,0 +1,40 @@
+HASH TABLE
+Need to worry about collisions - based on size there is a function to pick the right sized hash table
+
+Feature Hash Code	Total # of Calls	List of Applications 			
+Feature C1	1000	45	51	600	…
+Feature C2	505	1	10002	10003	…
+Feature C3	323	34	35	36	37
+
+…
+“Unique” api calls without using the superclass are like 70k
+“Unique” api calls with superclass is 2k for like 3 benign apks that i downloaded
+So what I'm thinking is we can focus more on security risk ones and ignore a lot of the uiux ones
+3
+SENSITIVE_PREFIXES = (
+    "android.telephony",
+    "android.location",
+    "android.net",
+    "android.accounts",
+    "android.provider.ContactsContract",
+    "android.webkit",
+    "android.app.admin",
+    "android.content.ClipboardManager",
+)
+
+PACKAGE_COLLAPSE = (
+    "android.graphics",
+    "android.view",
+    "android.widget",
+    "android.os",
+)
+
+Problem: extraction time and set size
+	- Use superclass on non-important calls and permissions. Expand on the sensitive and 
+	insensitive set
+- Problem with that, how do we tell our code to do that when we are scraping to see which features exist
+		Make a set list of sensitive and insensitive feature, make a method to determine if it is by using the start of class name = or use set contain one of the sensitive/insensitive one. If it is sensitive then include the whole class, if not, use super class
+CNN training model needs parameters
+	- Set function of contain average O(1) so time for that shouldn’t be an issue, biggest 
+	issue will be again, extracting api calls and perms from it to compare it to the fixed-size 
+	unique api call and perms set

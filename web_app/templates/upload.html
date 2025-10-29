@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Upload APK - APK Malware Detector{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Upload APK File</h4>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+                    <div class="mb-3">
+                        <label for="apk_file" class="form-label">Select APK File</label>
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-content">
+                                <i class="bi bi-cloud-upload fs-1 text-primary mb-3"></i>
+                                <p class="mb-1">Drag & drop your APK file here</p>
+                                <p class="text-muted small mb-3">or</p>
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="document.getElementById('apk_file').click()">
+                                    Browse Files
+                                </button>
+                            </div>
+                            <div class="file-info" style="display: none;">
+                                <i class="bi bi-file-earmark-check fs-1 text-success mb-3"></i>
+                                <p class="mb-1">Selected file:</p>
+                                <p class="fw-bold mb-3" id="file-name"></p>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('apk_file').click()">
+                                    Change File
+                                </button>
+                            </div>
+                        </div>
+                        <input class="form-control d-none" type="file" id="apk_file" name="apk_file" accept=".apk" required>
+                        <div class="form-text">Only .apk files are accepted. Maximum file size: 100MB</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the terms of service and privacy policy. I understand that this is for educational purposes only.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-search me-2"></i>Analyze APK
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-4 card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Analysis Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="custom-icon me-3">
+                                <i class="bi bi-file-earmark-binary"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Static Analysis</h6>
+                                <p class="small text-muted mb-0">Examines APK structure, permissions, and manifest</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="custom-icon me-3">
+                                <i class="bi bi-cpu"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Binary Analysis</h6>
+                                <p class="small text-muted mb-0">Analyzes compiled code for suspicious patterns</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="custom-icon me-3">
+                                <i class="bi bi-robot"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">AI Classification</h6>
+                                <p class="small text-muted mb-0">Uses CNN model trained on malware datasets</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="custom-icon me-3">
+                                <i class="bi bi-chat-square-text"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">LLM Analysis</h6>
+                                <p class="small text-muted mb-0">Natural language interpretation of potential threats</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="my-4">
+                <p class="mb-0">
+                    <small class="text-muted">
+                        Note: This analysis is performed statically without executing the APK. 
+                        Results are for educational purposes only and should not be considered definitive.
+                    </small>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
