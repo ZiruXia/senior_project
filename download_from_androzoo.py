@@ -3,7 +3,7 @@ import os
 import pandas as pd
 
 # --- Configuration ---
-API_KEY = "90e22d1735865f252b1a82b59c0d036782b73a92ef36f9e636cb36d00709153c"  # IMPORTANT: Replace with your actual API key
+API_KEY = "YOUR_API_KEY"  # IMPORTANT: Replace with your actual API key
 DOWNLOAD_LIMIT_BENIGN = 50  # Number of benign apps to download
 DOWNLOAD_LIMIT_MALICIOUS = 50  # Number of malicious apps to download
 APK_SAVE_DIRECTORY = "apk_collection"  # Folder to save the downloaded APKs
